@@ -1,0 +1,40 @@
+@baseUrl = http://localhost:8082
+
+### Check available spots in workshop 1
+GET {{baseUrl}}/practice/workshops/1/availability
+
+### Register attendee 101
+POST {{baseUrl}}/practice/workshops/1/registrations
+Content-Type: application/json
+
+{"attendeeId":101}
+
+### Retry the same registration (409)
+POST {{baseUrl}}/practice/workshops/1/registrations
+Content-Type: application/json
+
+{"attendeeId":101}
+
+### Register attendee 102 (201)
+POST {{baseUrl}}/practice/workshops/1/registrations
+Content-Type: application/json
+
+{"attendeeId":102}
+
+### Try the full workshop (409)
+POST {{baseUrl}}/practice/workshops/1/registrations
+Content-Type: application/json
+
+{"attendeeId":103}
+
+### Unknown workshop (404)
+POST {{baseUrl}}/practice/workshops/999/registrations
+Content-Type: application/json
+
+{"attendeeId":101}
+
+### Invalid attendee ID (400)
+POST {{baseUrl}}/practice/workshops/1/registrations
+Content-Type: application/json
+
+{"attendeeId":0}
